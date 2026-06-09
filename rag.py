@@ -27,7 +27,7 @@ class RagService(object):
                 ("user", "请回答用户提问: {input}")
             ]
         )
-        self.chat_model = ChatTongyi(model=config.chat_model_name)
+        self.chat_model = ChatTongyi(model=config.chat_model_name,streaming=True)#开启流式
         self.chain = self.__get_chain()
     
     def __get_chain(self):
